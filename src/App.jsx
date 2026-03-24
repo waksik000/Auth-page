@@ -1,11 +1,13 @@
 import React from 'react';
-import AuthPage from './components/AuthPage';
+import AuthPage from './pages/AuthPage';
+import { Routes, Route } from 'react-router-dom';
 
 function App() {
   return (
-    <div className="App">
-      <AuthPage />
-    </div>
+    <Routes>
+      <Route path='/' element={<AuthPage/>}/>
+      <Route path='/authcode' element={<AuthPage/>}/>
+    </Routes>
   );
 }
 
