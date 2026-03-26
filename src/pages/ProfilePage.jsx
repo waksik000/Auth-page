@@ -1,6 +1,5 @@
 import React, { useContext } from 'react';
 import { AuthContext } from '../contexts/AuthContext.jsx';
-import './ProfilePage.css';
 
 const ProfilePage = () => {
   const { user } = useContext(AuthContext);

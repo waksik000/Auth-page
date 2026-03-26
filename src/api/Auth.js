@@ -19,3 +19,28 @@ export async function verifyCodeApi(payload) {
     }, 1000);
   });
 }
+
+export async function registerApi(payload) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (!payload.email || !payload.password) {
+        reject({ status: 400, message: "Missing required fields" });
+      } else {
+        resolve({ success: true, message: "Registration successful" });
+      }
+    }, 1000);
+  });
+}
+
+export async function getUserProfileApi() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve({
+        userId: "Artem2",
+        email: "artemoff256@gmail.com",
+        username: "Artem Popov",
+        createdAt: "2023-01-01"
+      });
+    }, 500);
+  });
+}

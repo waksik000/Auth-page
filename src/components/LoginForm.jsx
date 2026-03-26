@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { loginApi } from '../api/Auth'
+import { useNavigate } from 'react-router-dom'; // Добавляем импорт
+
 
 const LoginForm = () => {
   const [formData, setFormData] = useState({
@@ -10,6 +12,7 @@ const LoginForm = () => {
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate()
 
 
   const validateForm = () => {
@@ -55,20 +58,26 @@ const LoginForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!validateForm()) return
+    if (!validateForm()) return;
 
-    setErrors(prev => ({ ...prev, submit: '' }))
-
-    setIsLoading(true)
+    setErrors(prev => ({ ...prev, submit: '' }));
+    setIsLoading(true);
 
     try {
-      const response = await loginApi(formData)
-      console.log('Успешный вход:', response)
+      const response = await loginApi(formData);
+      console.log('Успешный вход:', response);
 
+      // Добавляем перенаправление после успешного входа
+      if (response.success) {
+        navigate('/authcode');
+      }
     } catch (error) {
-      setErrors(prev => ({ ...prev, submit: error.message || "Произошла ошибка" }))
+      setErrors(prev => ({
+        ...prev,
+        submit: error.message || 'Произошла ошибка'
+      }));
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
   };
 
