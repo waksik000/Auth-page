@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import { AuthContext } from '../contexts/AuthContext.jsx';
 
 const ProfilePage = () => {
-  const { user } = useContext(AuthContext);
+  const { user, } = useContext(AuthContext);
 
   if (!user) {
     return (
